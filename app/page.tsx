@@ -622,7 +622,7 @@ export default function Home() {
             <strong>
               Breaking Dijkstra<span className="brand-dot">.</span>
             </strong>
-            <span className="brand-subtitle">THE SHORTEST PATH LAB</span>
+            <span className="brand-subtitle">DIJKSTRA × SIMPLIFIED BMSSP</span>
           </div>
         </Link>
         <div className="header-right">

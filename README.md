@@ -1,10 +1,20 @@
-# Breaking Dijkstra · The Shortest Path Lab
+# Breaking Dijkstra
 
-A browser-based research workspace for comparing an indexed binary-heap Dijkstra implementation with the recursive BMSSP procedure of Duan, Mao, Mao, Shu, and Yin.
+**Dijkstra vs. simplified BMSSP — an interactive shortest-path lab.**
 
-**Accuracy comes before a speed claim.** The paper proves an asymptotic improvement on sparse graphs. This application visualizes its procedure using a simplified queue; it does **not** implement or claim the paper's running-time bound. Local measurements currently favor the Dijkstra baseline. See the [review and evidence](docs/REVIEW.md).
+Choose a directed graph, replay both algorithms on a shared timeline, inspect how shortest paths emerge, and compare independently verified results and browser timings.
 
-Source: [Breaking the Sorting Barrier for Directed Single-Source Shortest Paths, arXiv:2504.17033v2](https://arxiv.org/html/2504.17033v2), 30 July 2025.
+**[Open the live demo →](https://breaking-dijkstra.vercel.app)** · [Technical review](docs/REVIEW.md) · [Measured results](docs/benchmark-results.json) · [Automated checks](https://github.com/devenshah2018/breaking-dijkstra/actions/workflows/checks.yml)
+
+![Shared playback and path inspection comparing Dijkstra with the simplified BMSSP procedure](docs/comparison-preview.png)
+
+## Explore the demo
+
+- **Shared timeline:** run, pause, scrub, step through events, and jump to the result while both procedures use the same graph and source.
+- **Interactive inspector:** select a target vertex to see its current route and distance, then examine the distance table and navigable execution traces. [See the full workspace and inspector](docs/workspace-preview.png).
+- **Benchmark worker:** open **Benchmarks** to run seeded workloads in a background worker, with independent correctness checks, warm-ups, alternating run order, timing ranges, and JSON exports. The workspace stays responsive while measurements run.
+
+The app compares an indexed binary-heap Dijkstra implementation with a simplified version of the recursive BMSSP procedure of Duan, Mao, Mao, Shu, and Yin. The [paper-fidelity discussion](#paper-fidelity) explains the implementation's scope; the [saved measurements](docs/benchmark-results.json) favor Dijkstra on the tested configurations.
 
 ## Run
 
@@ -36,6 +46,10 @@ npm start
 Outside form controls, **Space** plays/pauses, **← / →** step, and **Home / End** jump to the beginning/end. Main section tabs support arrow-key navigation. Switching sections preserves the trace and suspends playback; returning resumes it if it was playing.
 
 ## Paper fidelity
+
+Source: [Breaking the Sorting Barrier for Directed Single-Source Shortest Paths, arXiv:2504.17033v2](https://arxiv.org/html/2504.17033v2), 30 July 2025.
+
+**Accuracy comes before a speed claim.** The paper proves an asymptotic improvement on sparse graphs. This application visualizes its procedure using a simplified queue; it does **not** implement or claim the paper's running-time bound. See the [review and evidence](docs/REVIEW.md).
 
 The implementation follows Algorithms 1–3 for bounded witness rounds, tight-forest pivot selection, the singleton bounded-heap base case, recursive block processing, equality reuse, interval routing, and witness completion. Small-graph parameters use base-2 logarithms:
 
@@ -77,6 +91,8 @@ npm run benchmark --silent > docs/benchmark-results.json
 The saved [local report](docs/benchmark-results.json) records the measured environment and full results.
 
 ## Verify
+
+[GitHub Actions](.github/workflows/checks.yml) runs the checks below on pull requests and pushes to `main`, and supports manual runs. CI uses Node.js 22, installs from the lockfile with `npm ci`, and runs tests, lint, typecheck, the production build, and the dependency audit as named steps. Timing results are not used as pass/fail thresholds.
 
 ```sh
 npm test

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
-  title: "Breaking Dijkstra — The Shortest Path Lab",
+  title: "Breaking Dijkstra — Dijkstra vs. Simplified BMSSP",
   description:
     "Explore Dijkstra and the Duan et al. BMSSP procedure with verified shortest paths, shared playback, and reproducible browser benchmarks.",
 };
